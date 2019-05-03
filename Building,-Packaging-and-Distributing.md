@@ -8,11 +8,21 @@ SAM_api provides technology and financial model specific interfaces using the va
 
 The `export_config` project inside the SAM repository autogenerates source code for the SAM_api library and the PySAM C Extension modules. It also produces `json` files for default values for each "configuration" of every technology and financial model. For instance, the default values for commercial-scale PV system is different from that of a utility-scale system. __The second step is to run `export_config`.__
 
-After the source code has been generated, the SAM_api library can be built. Like before, the CMake setting `system_advisor_model_EXPORT=1` must be set to modify the runtime link paths and to produce to correct binary.
+After the source code has been generated, the SAM_api library can be built. Like before, the CMake setting `system_advisor_model_EXPORT=1` must be set to modify the runtime link paths and to produce to correct binary. __The third step builds the SAM_api library.__
 
-The following instructions relate how to build these libraries for PySAM. It assumes environment variable `SSCDIR` is set to the ssc directory.
+The following instructions relate how to build these libraries for PySAM. It assumes environment variable `SSCDIR`, `SAMNTDIR` and `PYSAMDIR` are set to the ssc, sam, and pysam directories, respectively.
 
 ### With CMake 2.8+
+
+If the ssc and sam directories are in the same folder, an umbrella project such as this [CMakeLists.txt](https://github.com/NREL/pysam/wiki/Umbrella-CMakeLists.txt:-system_advisor_model) automatically captures the dependencies so building SAM_api can be done in one step. In the directory with the umbrella CMakeLists.txt:
+	```
+	mkdir build_export
+	cd build_export
+	cmake .. -DCMAKE_BUILD_TYPE=Release -Dsystem_advisor_model_EXPORT=1 -Dskip_tests=1
+	cmake --build . --target SAM_api -- -j4
+	```
+
+Alternatively, building the two libraries separately works too. The SAM_api project is set up to build and run `export_config` as a dependency. 
 
 1. Inside the SSC directory, do an out-of-source build of ssc library.
 	```
@@ -22,14 +32,25 @@ The following instructions relate how to build these libraries for PySAM. It ass
 	make -j4
 	```
 
-2. 
+2. Inside the SAM directory, do an out-of-source build of the SAM_api library.
+	```
+	cd ${SAMNTDIR}
+	mkdir build_export
+	cd build_export
+	cmake .. -DCMAKE_BUILD_TYPE=Release -Dsystem_advisor_model_EXPORT=1
+	cmake --build . --target SAM_api -- -j4
+	```
 
 
-Alternatively, if the ssc and sam directories are in the same folder, an umbrella project such as [system_advisor_model]()
+### With a CMake-Compatible IDE (Visual Studios 2017, CLion, ...)
 
-### With a CMake-Compatible IDE (Visual Studios 2017, CLion)
+Set up an Export configuration with these CMake settings: `-DCMAKE_BUILD_TYPE=Release -Dsystem_advisor_model_EXPORT=1 -Dskip_tests=1`
 
-1. Open 
+On Visual Studios, this [CMakeSettings.json](https://github.com/NREL/SAM/blob/PySAM/CMakeSettings.json) is already provided.
+
+Using the umbrella [CMakeLists.txt](https://github.com/NREL/pysam/wiki/Umbrella-CMakeLists.txt:-system_advisor_model), build SAM_api with the Export configuration.
+
+Otherwise, first build ssc then SAM_api with the Export configuration.
 
 ## Preparation
 
