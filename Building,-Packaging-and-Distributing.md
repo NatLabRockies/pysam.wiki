@@ -75,17 +75,18 @@ Otherwise, first build ssc then SAM_api with the Export configuration.
 		docker pull quay.io/pypa/manylinux1_x86_64
 		docker run -it -v $(pwd):/io quay.io/pypa/manylinux1_x86_64
 		```
-		- set SSCDIR, PYSAMDIR env vars
+		- set SSCDIR, SAMNTDIR, PYSAMDIR env vars
 		- build libSAM_api.so and libssc.so and copy into ${PYSAMDIR}/data.
 		- in ssc build directory
 			```
-			cmake28 /io/ssc -DCMAKE_BUILD_TYPE=Release -Dsystem_advisor_model_EXPORT=1
+			cmake28 ${SSCDIR} -DCMAKE_BUILD_TYPE=Release -Dsystem_advisor_model_EXPORT=1 -Dskip_tests=1
 			```
 		- repeat for sam build directory
 			```
-			cmake28 /io/sam/api -DCMAKE_BUILD_TYPE=Release -Dsystem_advisor_model_EXPORT=1
+			cmake28 ${SAMNTDIR}/api -DCMAKE_BUILD_TYPE=Release -Dsystem_advisor_model_EXPORT=1 -Dskip_autogen=1
 			```
-		- build:
+		- remove the python folders less than version 3.5 from /opt/python/
+		- build for Python 3.5+: 
 			```
 			for PYBIN in /opt/python/*/bin; do
 				"${PYBIN}/python" setup.py bdist_wheel
