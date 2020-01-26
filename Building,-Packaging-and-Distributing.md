@@ -77,7 +77,7 @@ Otherwise, first build ssc then SAM_api with the Export configuration.
 		docker run -it -v $(pwd):/io quay.io/pypa/manylinux1_x86_64
 		```
 		- set SSCDIR, SAMNTDIR, PYSAMDIR env vars
-		- build libSAM_api.so and libssc.so and copy into ${PYSAMDIR}/data: cd to a new build directory `build_linux_ssc`:
+		- build libSAM_api.so and libssc.so: cd to a new build directory `build_linux_ssc`:
 			```
 			cmake28 ${SSCDIR} -DCMAKE_BUILD_TYPE=Export -Dskip_tools=1 -DSAMAPI_EXPORT=1 -Dskip_tests=1 ../ssc/
 			```
@@ -85,7 +85,8 @@ Otherwise, first build ssc then SAM_api with the Export configuration.
 			```
 			cmake28 ${SAMNTDIR}/api -DCMAKE_BUILD_TYPE=Export -DSAMAPI_EXPORT=1 -Dskip_autogen=1 ../sam/api
 			```
-		- remove the python folders less than version 3.5 from /opt/python/
+		- copy `libssc.so` and `libSAM_api.so` into ${PYSAMDIR}/files
+                - remove the python folders less than version 3.5 from /opt/python/
 		- in ${PYSAMDIR} build for Python 3.5+: 
 			```
 			for PYBIN in /opt/python/*/bin; do
@@ -93,7 +94,12 @@ Otherwise, first build ssc then SAM_api with the Export configuration.
 				"${PYBIN}/python" setup_stubs.py bdist_wheel
   			done
 		  	```
-		- note: auditwheels does not work for this package since copies libSAM_api and libssc for each module... so manually rename wheels to `manylinux1`
+		- testing: using pip pytest and pympler:
+                        ```
+                        /opt/python/cp35-cp35m/bin/python setup.py install
+                        /opt/python/cp35-cp35m/bin/python -m pytest tests/
+                        ```
+                - note: auditwheels does not work for this package since copies libSAM_api and libssc for each module... so manually rename wheels to `manylinux1`
 
 	- Uploading
 		```
