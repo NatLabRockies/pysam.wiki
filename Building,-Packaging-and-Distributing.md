@@ -97,9 +97,10 @@ Otherwise, first build ssc then SAM_api with the Export configuration.
 		- testing: using pip pytest and pympler:
                         ```
                         /opt/python/cp35-cp35m/bin/python setup.py install
-                        /opt/python/cp35-cp35m/bin/python -m pytest tests/
+                        /opt/python/cp35-cp35m/bin/python -m pytest tests/*
                         ```
-                - note: auditwheels does not work for this package since copies libSAM_api and libssc for each module... so manually rename wheels to `manylinux1`
+
+		- note: auditwheels does not work for this package since copies libSAM_api and libssc for each module... so manually rename wheels to `manylinux1`
 
 	- Uploading
 		```
