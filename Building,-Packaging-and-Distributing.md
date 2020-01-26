@@ -71,22 +71,22 @@ Otherwise, first build ssc then SAM_api with the Export configuration.
 		```
 
 	- manylinux
+                in the directory where `ssc` and `sam` are:
 		```
 		docker pull quay.io/pypa/manylinux1_x86_64
 		docker run -it -v $(pwd):/io quay.io/pypa/manylinux1_x86_64
 		```
 		- set SSCDIR, SAMNTDIR, PYSAMDIR env vars
-		- build libSAM_api.so and libssc.so and copy into ${PYSAMDIR}/data.
-		- in ssc build directory
+		- build libSAM_api.so and libssc.so and copy into ${PYSAMDIR}/data: cd to a new build directory `build_linux_ssc`:
 			```
-			cmake28 ${SSCDIR} -DCMAKE_BUILD_TYPE=Release -Dsystem_advisor_model_EXPORT=1 -Dskip_tests=1
+			cmake28 ${SSCDIR} -DCMAKE_BUILD_TYPE=Export -Dskip_tools=1 -DSAMAPI_EXPORT=1 -Dskip_tests=1 ../ssc/
 			```
-		- repeat for sam build directory
+		- repeat for sam build directory `build_linux_sam`. The autogen is skipped if the include, modules, src files in `sam/api` are up-to-date:
 			```
-			cmake28 ${SAMNTDIR}/api -DCMAKE_BUILD_TYPE=Release -Dsystem_advisor_model_EXPORT=1 -Dskip_autogen=1
+			cmake28 ${SAMNTDIR}/api -DCMAKE_BUILD_TYPE=Export -DSAMAPI_EXPORT=1 -Dskip_autogen=1 ../sam/api
 			```
 		- remove the python folders less than version 3.5 from /opt/python/
-		- build for Python 3.5+: 
+		- in ${PYSAMDIR} build for Python 3.5+: 
 			```
 			for PYBIN in /opt/python/*/bin; do
 				"${PYBIN}/python" setup.py bdist_wheel
