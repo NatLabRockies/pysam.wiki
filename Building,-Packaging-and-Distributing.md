@@ -1,3 +1,35 @@
+## First time setup
+If this is your first time building NREL-PySAM from source, you will need to build the SAM_api libraries. In order to do this, run the [SAM build steps](https://github.com/NREL/SAM/wiki) with the following modifications:
+
+1. When cloning repositories ([step 5.2](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions#5-clone-sam-code-repositories)), also clone pysam (this repository) in the same directory. The cloned folder should be named pysam.
+2. When setting environment variables ([step 6.3](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions#6-set-environment-variables)), add one additional variable for pysam:
+   <table>
+   <tr><td>PYSAMDIR</td><td>...\sam_dev\pysam</td></tr>
+   </table>
+3. When running the CMake command to generate the visual studio solution (`step 7.4`), omit the setting that disables the API, as shown in the command below:
+```
+cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 .. 
+```
+Continue with the build in step 8. Doing an entire build including exporting the API takes upwards of 45 minutes, so please be patient.
+
+Once the build is finished, you should have the SAM and ssc libraries relevant to your system (`libssc.so` and `libSAM_api.so` on Unix and `ssc.dll, ssc.lib` and `SAM_api.dll, SAM_api.lib` on Windows) in the folder `pysam/files`
+
+## Installing NREL-PySAM Locally
+
+Once you have completed the first time setup, you are ready to install pysam in your local environment. We recommend using a Python virtual environment (such as [Anaconda](https://www.anaconda.com/)) to install, since you may not be able to install NREL-PySAM to a system environment without administrator privileges. 
+
+From the pysam folder, run:
+
+```
+python setup.py install
+```
+
+This will compile the pysam c files, and copy files from the SAM API into files/defaults. In order to test the installation, run:
+
+```
+python benchmark.py
+```
+
 ## Building libSAM_api
 
 PySAM C Extension modules require two shared libraries, `libssc.so` and `libSAM_api.so` on Unix and `ssc.dll, ssc.lib` and `SAM_api.dll, SAM_api.lib` on Windows. The ssc library source code is in [SSC](https://github.com/nrel/ssc) whereas SAM_api library source code is in the `api` project in [SAM](https://github.com/nrel/sam). 
@@ -40,7 +72,7 @@ Alternatively, building the two libraries separately works too. The SAM_api proj
 	```
 
 
-### With a CMake-Compatible IDE (Visual Studios 2017, CLion, ...)
+### With a CMake-Compatible IDE (Visual Studios 2019, CLion, ...)
 
 Set up an Export configuration with these CMake settings: `-DCMAKE_BUILD_TYPE=Release -Dsystem_advisor_model_EXPORT=1 -Dskip_tests=1`
 
