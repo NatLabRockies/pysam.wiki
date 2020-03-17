@@ -6,7 +6,7 @@ If this is your first time building NREL-PySAM from source, you will need to bui
    <table>
    <tr><td>PYSAMDIR</td><td>...\sam_dev\pysam</td></tr>
    </table>
-3. When running the CMake command to generate the visual studio solution (`step 7.4`), omit the setting that disables the API, as shown in the command below:
+3. When running the CMake command to generate the visual studio solution ([step 7.4](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions#7-run-cmake-to-generate-sam-vs-2019-project-files)), omit the setting that disables the API, as shown in the command below:
 ```
 cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 .. 
 ```
@@ -29,6 +29,16 @@ This will compile the pysam c files, and copy files from the SAM API into files/
 ```
 python benchmark.py
 ```
+
+**Running Unit Tests**
+
+The following packages are required to run the tests:
+
+* pytest
+* matplotlib
+* pympler
+
+And their associated dependencies.
 
 ## Building libSAM_api
 
