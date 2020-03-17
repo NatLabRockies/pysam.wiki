@@ -38,7 +38,11 @@ The following packages are required to run the tests:
 * matplotlib
 * pympler
 
-And their associated dependencies.
+And their associated dependencies. The tests can be run on the command line with:
+
+```
+pytest tests
+```
 
 ## Building libSAM_api
 
