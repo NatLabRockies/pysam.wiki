@@ -26,8 +26,9 @@ If this is your first time building NREL-PySAM from source, you will need to bui
 
      * Mac
     
-         Modify the `cmake_setup_clean.sh` in the [Build SAM](https://github.com/NREL/SAM/wiki/Mac-Build-Instructions#build-sam) instructrions to enable `SAM_api` and to add `SAMAPI_EXPORT=1` by changing the last line:
+         Modify the `cmake_setup_clean.sh` in the [Build SAM](https://github.com/NREL/SAM/wiki/Mac-Build-Instructions#build-sam) instructrions to enable `SAM_api` and to add `SAMAPI_EXPORT=1` by changing the last two lines:
           ```
+          rm -rf $SSCDIR/build && mkdir $SSCDIR/build && cd $SSCDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release -Dskip_tests=1 -DSAMAPI_EXPORT=1 && cmake --build . -j8 --target ssc
           rm -rf $SAMNTDIR/build && mkdir $SAMNTDIR/build && cd $SAMNTDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release -Dskip_api=0 -DSAMAPI_EXPORT=1 && make -j8 
           ```
 Once the build is finished, you should have the SAM and ssc libraries relevant to your system (`libssc.so` and `libSAM_api.so` on Unix and `ssc.dll, ssc.lib` and `SAM_api.dll, SAM_api.lib` on Windows) in the folder `pysam/files`
