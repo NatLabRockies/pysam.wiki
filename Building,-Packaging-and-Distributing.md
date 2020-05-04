@@ -90,13 +90,18 @@ pytest tests
 		docker run -it -v $(pwd):/io quay.io/pypa/manylinux1_x86_64
 		```
 		- set SSCDIR, SAMNTDIR, PYSAMDIR env vars
+                - install cmake
+                        ```
+                        /opt/python/cp37-cp37m/bin/pip install cmake
+                        ln -s /opt/python/cp37-cp37m/bin/cmake /usr/bin/cmake
+                        ```
 		- build libSAM_api.so and libssc.so: cd to a new build directory `build_linux_ssc`:
 			```
-			cmake28 ${SSCDIR} -DCMAKE_BUILD_TYPE=Export -Dskip_tools=1 -DSAMAPI_EXPORT=1 -Dskip_tests=1 ../ssc/
+			cmake ${SSCDIR} -DCMAKE_BUILD_TYPE=Export -Dskip_tools=1 -DSAMAPI_EXPORT=1 -Dskip_tests=1 ../ssc/
 			```
 		- repeat for sam build directory `build_linux_sam`. The autogen is skipped if the include, modules, src files in `sam/api` are up-to-date:
 			```
-			cmake28 ${SAMNTDIR}/api -DCMAKE_BUILD_TYPE=Export -DSAMAPI_EXPORT=1 -Dskip_autogen=1 ../sam/api
+			cmake ${SAMNTDIR}/api -DCMAKE_BUILD_TYPE=Export -DSAMAPI_EXPORT=1 -Dskip_autogen=1 ../sam/api
 			```
 		- copy `libssc.so` and `libSAM_api.so` into ${PYSAMDIR}/files
                 - remove the python folders less than version 3.5 from /opt/python/
