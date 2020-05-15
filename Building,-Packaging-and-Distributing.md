@@ -63,18 +63,18 @@ And their associated dependencies. The tests can be run on the command line with
 pytest tests
 ```
 
-## Binary Distributions
+## Binary Distributions 
+
+First, update RELEASE.md with changes in this version and update Version info in `files/version.py` 
+
+### Shell scripts
+
+The shell scripts `build.sh` is intended to be run on a Mac with Docker installed. `build.sh` will build the distributions for Mac then use a `manylinux1` container to run `build_manylinux.sh`. The resulting `.whl` files will be in `pysam/dist`.
+
+On Windows, the batch script `build_win.bat` accomplishes the same.
 
 
-1. Update RELEASE.md with changes in this version
-
-2. Update Version info in `setup.py` 
-
-3. Run tests
-	```
-	python setup.py test
-	```
-
+### Individual instructions
 
 1. PyPi Wheels
 	- Mac & Windows
