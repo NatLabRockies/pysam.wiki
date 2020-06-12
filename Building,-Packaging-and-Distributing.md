@@ -56,6 +56,8 @@ The following packages are required to run the tests:
 * pytest
 * matplotlib
 * pympler
+* pandas
+* requests
 
 And their associated dependencies. The tests can be run on the command line with:
 
