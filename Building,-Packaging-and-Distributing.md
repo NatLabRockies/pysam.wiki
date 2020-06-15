@@ -128,9 +128,4 @@ On Windows, the batch script `build_win.bat` accomplishes the same.
 		```
 
 2. Anaconda
-	- requires `anaconda-navigator`, `conda-build` packages with `conda install <pkg>`
-		```
-		python setup.py bdist_conda
-		python setup_stubs.py bdist_conda
-		anaconda upload -u nrel <files>
-		```
+        - [Building from conda recipe](https://github.com/NREL/pysam/blob/master/build_conda.sh)
