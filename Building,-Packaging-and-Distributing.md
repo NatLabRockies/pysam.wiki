@@ -128,4 +128,5 @@ On Windows, the batch script `build_win.bat` accomplishes the same.
 		```
 
 2. Anaconda
-        - [Building from conda recipe](https://github.com/NREL/pysam/blob/master/build_conda.sh)
+
+        - Conda packages are building using a conda recipe. The recipe depends on the PyPi package of the same version, so the PyPi wheel files should be distributed first. The shell script [here](https://github.com/NREL/pysam/blob/master/build_conda.sh) builds for Python version 3.5-3.8.
