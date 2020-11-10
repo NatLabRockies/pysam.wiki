@@ -21,7 +21,7 @@ If this is your first time building NREL-PySAM from source, you will need to bui
          At the [install-lk-wex-ssc-then-sam](https://github.com/NREL/SAM/wiki/Linux-Build-Instructions#5-install-lk-wex-ssc-then-sam) step, change the `cmake` instruction to:
 
           ```
-          cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release> -Dskip_api=0 -DSAMAPI_EXPORT=1
+          cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release> -DSAMAPI_EXPORT=1
           ```
 
      * Mac
