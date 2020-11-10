@@ -12,7 +12,7 @@ If this is your first time building NREL-PySAM from source, you will need to bui
 
          When running the CMake command to generate the visual studio solution ([step 7.4](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions#7-run-cmake-to-generate-sam-vs-2019-project-files)), omit the setting that disables the API, as shown in the command below:
           ```
-          cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 .. 
+          cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAMAPI_EXPORT=1 .. 
           ```
          Continue with the build in step 8. Doing an entire build including exporting the API takes upwards of 45 minutes, so please be patient.
 
@@ -28,8 +28,8 @@ If this is your first time building NREL-PySAM from source, you will need to bui
     
          Modify the `cmake_setup_clean.sh` in the [Build SAM](https://github.com/NREL/SAM/wiki/Mac-Build-Instructions#build-sam) instructrions to enable `SAM_api` and to add `SAMAPI_EXPORT=1` by changing the last two lines:
           ```
-          rm -rf $SSCDIR/build && mkdir $SSCDIR/build && cd $SSCDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release -Dskip_tests=1 -DSAMAPI_EXPORT=1 && cmake --build . -j8 --target ssc
-          rm -rf $SAMNTDIR/build && mkdir $SAMNTDIR/build && cd $SAMNTDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release -Dskip_api=0 -DSAMAPI_EXPORT=1 && make -j8 
+          rm -rf $SSCDIR/build && mkdir $SSCDIR/build && cd $SSCDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release -DSAM_SKIP_TOOLS=1 -DSAM_SKIP_TESTS=1 -DSAMAPI_EXPORT=1 && cmake --build . -j8 --target ssc
+          rm -rf $SAMNTDIR/build && mkdir $SAMNTDIR/build && cd $SAMNTDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release -DSAM_SKIP_TOOLS=1 -DSAMAPI_EXPORT=1 && make -j8 
           ```
 Once the build is finished, you should have the SAM and ssc libraries relevant to your system (`libssc.so` and `libSAM_api.so` on Unix and `ssc.dll, ssc.lib` and `SAM_api.dll, SAM_api.lib` on Windows) in the folder `pysam/files`
 
@@ -99,11 +99,11 @@ On Windows, the batch script `build_win.bat` accomplishes the same.
                         ```
 		- build libSAM_api.so and libssc.so: cd to a new build directory `build_linux_ssc`:
 			```
-			cmake ${SSCDIR} -DCMAKE_BUILD_TYPE=Export -Dskip_tools=1 -DSAMAPI_EXPORT=1 -Dskip_tests=1 ../ssc/
+			cmake ${SSCDIR} -DCMAKE_BUILD_TYPE=Export -DSAM_SKIP_TOOLS=1 -DSAMAPI_EXPORT=1 -DSAM_SKIP_TESTS=1 ../ssc/
 			```
 		- repeat for sam build directory `build_linux_sam`. The autogen is skipped if the include, modules, src files in `sam/api` are up-to-date:
 			```
-			cmake ${SAMNTDIR}/api -DCMAKE_BUILD_TYPE=Export -DSAMAPI_EXPORT=1 -Dskip_autogen=1 ../sam/api
+			cmake ${SAMNTDIR}/api -DCMAKE_BUILD_TYPE=Export -DSAMAPI_EXPORT=1 ../sam/api
 			```
 		- copy `libssc.so` and `libSAM_api.so` into ${PYSAMDIR}/files
                 - remove the python folders less than version 3.5 from /opt/python/
