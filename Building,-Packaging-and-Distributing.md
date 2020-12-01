@@ -21,7 +21,7 @@ If this is your first time building NREL-PySAM from source, you will need to bui
          At the [install-lk-wex-ssc-then-sam](https://github.com/NREL/SAM/wiki/Linux-Build-Instructions#5-install-lk-wex-ssc-then-sam) step, change the `cmake` instruction to:
 
           ```
-          cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release> -DSAMAPI_EXPORT=1
+          cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release> -DSAMAPI_EXPORT=1 -DSAM_SKIP_AUTOGEN=0
           ```
 
      * Mac
@@ -103,7 +103,7 @@ On Windows, the batch script `build_win.bat` accomplishes the same.
 			```
 		- repeat for sam build directory `build_linux_sam`. The autogen is skipped if the include, modules, src files in `sam/api` are up-to-date:
 			```
-			cmake ${SAMNTDIR}/api -DCMAKE_BUILD_TYPE=Export -DSAMAPI_EXPORT=1 ../sam/api
+			cmake ${SAMNTDIR}/api -DCMAKE_BUILD_TYPE=Export -DSAMAPI_EXPORT=1 -DSAM_SKIP_AUTOGEN=0 ../sam/api
 			```
 		- copy `libssc.so` and `libSAM_api.so` into ${PYSAMDIR}/files
                 - remove the python folders less than version 3.5 from /opt/python/
