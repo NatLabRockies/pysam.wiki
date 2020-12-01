@@ -71,7 +71,7 @@ First, update RELEASE.md with changes in this version and update Version info in
 
 ### Shell scripts
 
-The shell scripts `build.sh` is intended to be run on a Mac with Docker installed. `build.sh` will build the distributions for Mac then use a `manylinux1` container to run `build_manylinux.sh`. The resulting `.whl` files will be in `pysam/dist`.
+The shell scripts `build_unix.sh` is intended to be run on a Mac with Docker installed. `build_unix.sh` will build the distributions for Mac then use a `manylinux1` container to run `build_manylinux.sh`. The resulting `.whl` files will be in `pysam/dist`.
 
 On Windows, the batch script `build_win.bat` accomplishes the same.
 
