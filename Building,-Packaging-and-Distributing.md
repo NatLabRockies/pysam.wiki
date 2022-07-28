@@ -12,7 +12,7 @@ If this is your first time building NREL-PySAM from source, you will need to bui
 
          When running the CMake command to generate the visual studio solution ([step 7.4](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions#7-run-cmake-to-generate-sam-vs-2019-project-files)), omit the setting that disables the API, as shown in the command below:
           ```
-          cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAMAPI_EXPORT=1 -DSAM_SKIP_AUTOGEN=0 .. 
+          cmake -G "Visual Studio 17 2022" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAMAPI_EXPORT=1 -DSAM_SKIP_AUTOGEN=0 -DSAMPRIVATE=0 .. 
           ```
          Continue with the build in step 8. Doing an entire build including exporting the API takes upwards of 45 minutes, so please be patient.
 
@@ -21,7 +21,7 @@ If this is your first time building NREL-PySAM from source, you will need to bui
          At the CMake step, change the `cmake` instruction to:
 
           ```
-          cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release> -DSAMAPI_EXPORT=1 -DSAM_SKIP_AUTOGEN=0
+          cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release> -DSAMAPI_EXPORT=1 -DSAM_SKIP_AUTOGEN=0 -DSAMPRIVATE=0
           ```
 
 Once the build is finished, you should have the SAM and ssc libraries relevant to your system (`libssc.so` and `libSAM_api.so` on Unix and `ssc.dll, ssc.lib` and `SAM_api.dll, SAM_api.lib` on Windows) in the folder `pysam/files`
