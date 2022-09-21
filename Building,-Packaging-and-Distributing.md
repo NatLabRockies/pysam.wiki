@@ -51,6 +51,7 @@ The following packages are required to run the tests:
 * pympler
 * pandas
 * requests
+* python-dotenv (must be installed with pip)
 
 And their associated dependencies. The tests can be run on the command line with:
 
