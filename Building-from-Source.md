@@ -43,7 +43,7 @@ Once you have completed the first time setup, you are ready to install pysam in 
 From the pysam folder, run:
 
 ```
-python setup.py install
+python -m pip install .
 ```
 
 This will compile the pysam c files, and copy files from the SAM API into files/defaults. In order to test the installation, run:
