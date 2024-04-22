@@ -1,13 +1,15 @@
 ## Build the SSC and SAM_api libraries
+
 If this is your first time building NREL-PySAM from source, you will need to build the SAM_api libraries. In order to do this, run the [SAM build steps](https://github.com/NREL/SAM/wiki) with the following modifications:
 
 1. When cloning repositories ([step 5.2](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions#5-clone-sam-code-repositories)), also clone pysam (this repository) in the same directory. The cloned folder should be named pysam.
+
 2. When setting environment variables ([step 6.3](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions#6-set-environment-variables)), add one additional variable for pysam:
    <table>
    <tr><td>PYSAMDIR</td><td>...\sam_dev\pysam</td></tr>
    </table>
 
-3. Running CMake
+3. Build SAM_api
 
      Create a build folder and change directory to it.
 
