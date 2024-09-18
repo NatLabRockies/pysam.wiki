@@ -11,6 +11,14 @@ In the SAM GUI, there is a Cash Flow Viewer that facilitates understanding the f
 Paste the following code in the script that calls the `Singleowner` class after `simulate` has been called:
 
 ```
+# convert degradation
+degradation = []
+annual_output = system_model.Outputs.cf_energy_net
+for n, energy in enumerate(annual_output[1:]):
+    degradation.append((1 - annual_output[n+1] / annual_output[1] ) * 100)
+financial_model.SystemOutput.degradation = degradation
+
+# export file to be read in by SAM
 with open(examples_dir / "singleowner.json", 'w') as f:
     dat = financial_model.export()
     d = dict()
@@ -44,7 +52,6 @@ for (i=0; i < #keys; i++){
 	set(keys[i], dat{keys[i]});
 }
 
-set('degradation', [0]);
 set("derate", 0);
 set("grid_interconnection_limit_kwac", 1000*1e3);
 set("spec_mode", 1);
@@ -55,7 +62,7 @@ set("genericsys.cost.contingency_percent", 0 );
 set("genericsys.cost.sales_tax.percent", 0 );
 set("heat_rate", 0);
 
-// This assumes the other construction costs are 0
+// This sets the construction cost
 constr_percent = dat.construction_financing_cost / dat.total_installed_cost;
 set("const_per_percent1", constr_percent * 100);
 set("const_per_upfront_rate1", 100);
