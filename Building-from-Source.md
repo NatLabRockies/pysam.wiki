@@ -17,7 +17,7 @@ If this is your first time building NREL-PySAM from source, you will need to bui
 
          Run the CMake command to generate the visual studio solution:
           ```
-          cmake -G "Visual Studio 17 2022" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAM_SKIP_TOOLS=1 -DSAM_SKIP_TESTS=1 -DSAMAPI_EXPORT=1 -DSAM_SKIP_AUTOGEN=1 -DSAMPRIVATE=0 .. 
+          cmake -G "Visual Studio 17 2022" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAM_SKIP_TOOLS=1 -DSAM_SKIP_TESTS=1 -DSAMAPI_EXPORT=1 -DSAM_SKIP_AUTOGEN=0 -DSAMPRIVATE=0 .. 
           ```
          Start VS 2022 and open the system_advisor_model.sln solution file. You only need to build the SAM_api project in the Release configuration.  Doing an entire build including exporting the API takes upwards of 45 minutes.
 
@@ -29,7 +29,7 @@ If this is your first time building NREL-PySAM from source, you will need to bui
      * Linux and Mac
 
          ```
-         cmake .. -DCMAKE_BUILD_TYPE=Release -DSAMAPI_EXPORT=1 -DSAM_SKIP_AUTOGEN=1
+         cmake .. -DCMAKE_BUILD_TYPE=Release -DSAMAPI_EXPORT=1 -DSAM_SKIP_AUTOGEN=0
          cmake --build . --target SAM_api -j 6
          ```
 
