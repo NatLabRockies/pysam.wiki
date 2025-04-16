@@ -58,3 +58,7 @@ pytest -s tests
 The shell scripts `build_unix.sh` is intended to be run on a Mac with Docker installed. `build_unix.sh` will build the distributions for Mac then use a `manylinux1` container to run `build_manylinux.sh`. The resulting `.whl` files will be in `pysam/dist`.
 
 On Windows, the batch script `build_win.bat` accomplishes the same.
+
+## Documentation
+
+See https://github.com/NREL/pysam/tree/main/docs#readme for doc build instructions.
